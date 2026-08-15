@@ -1,2 +1,6 @@
 ./.slang
 .slang
+./sim.vvp
+sim.vvp
+./waveform.vcd
+waveform.vcd
