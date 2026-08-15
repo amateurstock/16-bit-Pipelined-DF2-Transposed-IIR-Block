@@ -1,4 +1,8 @@
-module i16_mul(
+import abc_structs_pkg::csa_out_t;
+import abc_structs_pkg::bit295_reg_t;
+import abc_structs_pkg::bit150_reg_t;
+
+module i16_mul (
     input logic CLK,
     input logic RST_N,
     input logic [15:0] A,
@@ -41,169 +45,154 @@ logic [31:0] _p14;
 logic [31:0] _p15;
 
 // This is so unreadable, too bad; this is verilog
-logic [36:0] csa_s0_A_sum;
-logic [37:0] csa_s0_A_carry;
+csa_out_t A_out;
 bit37_csa u_csa_s0_A (
     .A({{5{_p00[31]}}, _p00}),
     .B({{5{_p01[31]}}, _p01}),
     .C({{5{_p02[31]}}, _p02}),
-    .S(csa_s0_A_sum),
-    .Cout(csa_s0_A_carry)
+    .S(A_out.sum),
+    .Cout(A_out.carry)
 );
 
-logic [36:0] csa_s0_B_sum;
-logic [37:0] csa_s0_B_carry;
+csa_out_t B_out;
 bit37_csa u_csa_s0_B (
     .A({{5{_p03[31]}}, _p03}),
     .B({{5{_p04[31]}}, _p04}),
     .C({{5{_p05[31]}}, _p05}),
-    .S(csa_s0_B_sum),
-    .Cout(csa_s0_B_carry)
+    .S(B_out.sum),
+    .Cout(B_out.carry)
 );
 
-logic [36:0] csa_s0_C_sum;
-logic [37:0] csa_s0_C_carry;
+csa_out_t C_out;
 bit37_csa u_csa_s0_C (
     .A({{5{_p06[31]}}, _p06}),
     .B({{5{_p07[31]}}, _p07}),
     .C({{5{_p08[31]}}, _p08}),
-    .S(csa_s0_C_sum),
-    .Cout(csa_s0_C_carry)
+    .S(C_out.sum),
+    .Cout(C_out.carry)
 );
 
-logic [36:0] csa_s0_D_sum;
-logic [37:0] csa_s0_D_carry;
+csa_out_t D_out;
 bit37_csa u_csa_s0_D (
     .A({{5{_p09[31]}}, _p09}),
     .B({{5{_p10[31]}}, _p10}),
     .C({{5{_p11[31]}}, _p11}),
-    .S(csa_s0_D_sum),
-    .Cout(csa_s0_D_carry)
+    .S(D_out.sum),
+    .Cout(D_out.carry)
 );
 
-logic [36:0] csa_s0_E_sum;
-logic [37:0] csa_s0_E_carry;
+csa_out_t E_out;
 bit37_csa u_csa_s0_E (
     .A({{5{_p12[31]}}, _p12}),
     .B({{5{_p13[31]}}, _p13}),
     .C({{5{_p14[31]}}, _p14}),
-    .S(csa_s0_E_sum),
-    .Cout(csa_s0_E_carry)
+    .S(E_out.sum),
+    .Cout(E_out.carry)
 );
 
-logic [36:0] csa_s0_F_sum;
-logic [37:0] csa_s0_F_carry;
+csa_out_t F_out;
 bit37_csa u_csa_s0_F (
-    .A(csa_s0_A_sum),
-    .B({csa_s0_A_carry[35:0], 1'b0}),
-    .C(csa_s0_B_sum),
-    .S(csa_s0_F_sum),
-    .Cout(csa_s0_F_carry)
+    .A(A_out.sum),
+    .B(A_out.carry[36:0]),
+    .C(B_out.sum),
+    .S(F_out.sum),
+    .Cout(F_out.carry)
 );
 
-logic [36:0] csa_s0_G_sum;
-logic [37:0] csa_s0_G_carry;
+csa_out_t G_out;
 bit37_csa u_csa_s0_G (
-    .A({csa_s0_B_carry[35:0], 1'b0}),
-    .B(csa_s0_C_sum),
-    .C({csa_s0_C_carry[35:0], 1'b0}),
-    .S(csa_s0_G_sum),
-    .Cout(csa_s0_G_carry)
+    .A(B_out.carry[36:0]),
+    .B(C_out.sum),
+    .C(C_out.carry[36:0]),
+    .S(G_out.sum),
+    .Cout(G_out.carry)
 );
 
-logic [36:0] csa_s0_H_sum;
-logic [37:0] csa_s0_H_carry;
+csa_out_t H_out;
 bit37_csa u_csa_s0_H (
-    .A(csa_s0_D_sum),
-    .B({csa_s0_D_carry[35:0], 1'b0}),
-    .C(csa_s0_E_sum),
-    .S(csa_s0_H_sum),
-    .Cout(csa_s0_H_carry)
+    .A(D_out.sum),
+    .B(D_out.carry[36:0]),
+    .C(E_out.sum),
+    .S(H_out.sum),
+    .Cout(H_out.carry)
 );
 
-logic [265:0] reg_s0_d;
-logic [265:0] reg_s0_q;
-bit266_reg u_reg_s0 (
+bit295_reg_t reg_s0_d;
+bit295_reg_t reg_s0_q;
+bit295_reg u_reg_s0 (
     .CLK,
     .RST_N,
     .D(reg_s0_d),
     .Q(reg_s0_q)
 );
 
-
-logic [36:0] csa_s0_I_sum;
-logic [37:0] csa_s0_I_carry;
+csa_out_t I_out;
 bit37_csa u_csa_s0_I (
-    .A({{4{reg_s0_q[265]}}, reg_s0_q[265:233]}),
-    .B({{2{reg_s0_q[232]}}, reg_s0_q[232:199], 1'b0}),
-    .C({{4{reg_s0_q[198]}}, reg_s0_q[198:166]}),
-    .S(csa_s0_I_sum),
-    .Cout(csa_s0_I_carry)
+    .A(reg_s0_q.f_out.sum[36:0]),
+    .B(reg_s0_q.f_out.carry[36:0]),
+    .C(reg_s0_q.g_out.sum[36:0]),
+    .S(I_out.sum),
+    .Cout(I_out.carry)
 );
 
-logic [36:0] csa_s0_J_sum;
-logic [37:0] csa_s0_J_carry;
+csa_out_t J_out;
 bit37_csa u_csa_s0_J (
-    .A({{2{reg_s0_q[165]}}, reg_s0_q[165:132], 1'b0}),
-    .B({{4{reg_s0_q[131]}}, reg_s0_q[131:99]}),
-    .C({{2{reg_s0_q[98]}}, reg_s0_q[98:65], 1'b0}),
-    .S(csa_s0_J_sum),
-    .Cout(csa_s0_J_carry)
+    .A(reg_s0_q.g_out.carry[36:0]),
+    .B(reg_s0_q.h_out.sum[36:0]),
+    .C(reg_s0_q.h_out.carry[36:0]),
+    .S(J_out.sum),
+    .Cout(J_out.carry)
 );
 
-logic [36:0] csa_s0_K_sum;
-logic [37:0] csa_s0_K_carry;
+csa_out_t K_out;
 bit37_csa u_csa_s0_K (
-    .A(csa_s0_I_sum),
-    .B(csa_s0_I_carry[36:0]),
-    .C(csa_s0_J_sum),
-    .S(csa_s0_K_sum),
-    .Cout(csa_s0_K_carry)
+    .A(I_out.sum),
+    .B(I_out.carry[36:0]),
+    .C(J_out.sum),
+    .S(K_out.sum),
+    .Cout(K_out.carry)
 );
 
-logic [36:0] csa_s0_L_sum;
-logic [37:0] csa_s0_L_carry;
+csa_out_t L_out;
 bit37_csa u_csa_s0_L (
-    .A(csa_s0_J_carry[36:0]),
-    .B({{3{reg_s0_q[64]}}, reg_s0_q[64:32], 1'b0}),
-    .C({{5{reg_s0_q[31]}}, reg_s0_q[31:0]}),
-    .S(csa_s0_L_sum),
-    .Cout(csa_s0_L_carry)
+    .A(J_out.carry[36:0]),
+    .B(reg_s0_q.e_carry[36:0]),
+    .C({{5{reg_s0_q._p15[31]}}, reg_s0_q._p15}),
+    .S(L_out.sum),
+    .Cout(L_out.carry)
 );
 
-logic [141:0] reg_s1_d;
-logic [141:0] reg_s1_q;
-bit142_reg u_reg_s1 (
+bit150_reg_t reg_s1_d;
+bit150_reg_t reg_s1_q;
+bit150_reg u_reg_s1 (
     .CLK,
     .RST_N,
     .D(reg_s1_d),
     .Q(reg_s1_q)
 );
 
-logic [36:0] csa_s0_M_sum;
-logic [37:0] csa_s0_M_carry;
+csa_out_t M_out;
 bit37_csa u_csa_s0_M (
-    .A({{2{reg_s1_q[141]}}, reg_s1_q[141:107]}),
-    .B({reg_s1_q[106:71], 1'b0}),
-    .C({{2{reg_s1_q[70]}}, reg_s1_q[70:36]}),
-    .S(csa_s0_M_sum),
-    .Cout(csa_s0_M_carry)
+    .A(reg_s1_q.k_out.sum[36:0]),
+    .B(reg_s1_q.k_out.carry[36:0]),
+    .C(reg_s1_q.l_out.sum[36:0]),
+    .S(M_out.sum),
+    .Cout(M_out.carry)
 );
 
-logic [36:0] csa_s0_N_sum;
-logic [37:0] csa_s0_N_carry;
+csa_out_t N_out;
 bit37_csa u_csa_s0_N (
-    .A(csa_s0_M_sum),
-    .B(csa_s0_M_carry[36:0]),
-    .C({reg_s1_q[35:0], 1'b0}),
-    .S(csa_s0_N_sum),
-    .Cout(csa_s0_N_carry)
+    .A(M_out.sum),
+    .B(M_out.carry[36:0]),
+    .C(reg_s1_q.l_out.carry[36:0]),
+    .S(N_out.sum),
+    .Cout(N_out.carry)
 );
 
-logic [38:0] cla_final_sum;
+logic signed [38:0] cla_final_sum;
 bit38_cla u_cla_final (
-    .A({csa_s0_N_sum[36], csa_s0_N_sum}),
-    .B(csa_s0_N_carry),
+    .A({{1{N_out.sum[36]}}, N_out.sum}),
+    .B(N_out.carry),
     .C(38'b0),
     .S(cla_final_sum)
 );
@@ -251,22 +240,16 @@ always @(*) begin
     _p14 = {{02{__p14[15]}}, __p14, 14'b0};
     _p15 = {__p15, 15'b0};
 
-    reg_s0_d = {
-        csa_s0_F_sum[32:0], csa_s0_F_carry[33:0],
-        csa_s0_G_sum[32:0], csa_s0_G_carry[33:0],
-        csa_s0_H_sum[32:0], csa_s0_H_carry[33:0],
-        csa_s0_E_carry[32:0],
-        _p15
-    };
+    reg_s0_d.f_out = F_out;
+    reg_s0_d.g_out = G_out;
+    reg_s0_d.h_out = H_out;
+    reg_s0_d.e_carry = E_out.carry;
+    reg_s0_d._p15 = _p15;
 
-    reg_s1_d = {
-        csa_s0_K_sum[34:0],
-        csa_s0_K_carry[35:0],
-        csa_s0_L_sum[34:0],
-        csa_s0_L_carry[35:0]
-    };
+    reg_s1_d.k_out = K_out;
+    reg_s1_d.l_out = L_out;
 
-    reg_final_d = {cla_final_sum[31:0]};
+    reg_final_d = cla_final_sum[31:0];
 end
 
 endmodule

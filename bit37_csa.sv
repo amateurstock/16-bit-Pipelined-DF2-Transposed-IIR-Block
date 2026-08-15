@@ -7,6 +7,6 @@ module bit37_csa (
 );
 
 assign S = A ^ B ^ C;
-assign Cout = (A & B) | (B & C) | (C & A);
+assign Cout = {(A & B) | (B & C) | (C & A), 1'b0};
 
 endmodule
