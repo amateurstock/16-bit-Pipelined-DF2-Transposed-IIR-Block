@@ -9,3 +9,5 @@ new_tb/
 sim.vvp
 ./waveform.vcd
 waveform.vcd
+./test.log
+test.log

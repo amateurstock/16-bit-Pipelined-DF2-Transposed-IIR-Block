@@ -4,11 +4,11 @@ module tb_mul;
 
 logic CLK;
 logic RST_N;
-logic [15:0] A;
+logic [17:0] A;
 logic [15:0] B;
-logic [31:0] P;
+logic [33:0] P;
 
-i16_mul u_test (
+i18_mul u_test (
     .CLK,
     .RST_N,
     .A,
@@ -21,7 +21,7 @@ always #10 CLK = ~CLK;
 initial begin
     CLK = 0;
     RST_N = 1;
-    A <= 16'sd0;
+    A <= 18'sd0;
     B <= 16'sd0;
 
     #25 RST_N = 0;
@@ -29,8 +29,9 @@ initial begin
 end
 
 initial begin
-    logic signed [15:0] test_a, test_b;
-    logic signed [31:0] expected_p;
+    logic signed [17:0] test_a;
+    logic signed [15:0] test_b;
+    logic signed [33:0] expected_p;
     int errors = 0;
 
     // Wait for reset release
