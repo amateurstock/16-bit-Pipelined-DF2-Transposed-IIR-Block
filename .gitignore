@@ -1,2 +1,13 @@
-./.slang
-.slang
+./.slang/
+.slang/
+./backup/
+backup/
+./new_tb/
+new_tb/
+
+./sim.vvp
+sim.vvp
+./waveform.vcd
+waveform.vcd
+./test.log
+test.log
