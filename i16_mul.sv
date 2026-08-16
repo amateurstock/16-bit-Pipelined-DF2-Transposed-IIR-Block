@@ -1,4 +1,4 @@
-import abc_structs_pkg::csa_out_t;
+import abc_structs_pkg::bit37_csa_out_t;
 import abc_structs_pkg::bit295_reg_t;
 import abc_structs_pkg::bit150_reg_t;
 
@@ -45,7 +45,7 @@ logic [31:0] _p14;
 logic [31:0] _p15;
 
 // This is so unreadable, too bad; this is verilog
-csa_out_t A_out;
+bit37_csa_out_t A_out;
 bit37_csa u_csa_s0_A (
     .A({{5{_p00[31]}}, _p00}),
     .B({{5{_p01[31]}}, _p01}),
@@ -54,7 +54,7 @@ bit37_csa u_csa_s0_A (
     .Cout(A_out.carry)
 );
 
-csa_out_t B_out;
+bit37_csa_out_t B_out;
 bit37_csa u_csa_s0_B (
     .A({{5{_p03[31]}}, _p03}),
     .B({{5{_p04[31]}}, _p04}),
@@ -63,7 +63,7 @@ bit37_csa u_csa_s0_B (
     .Cout(B_out.carry)
 );
 
-csa_out_t C_out;
+bit37_csa_out_t C_out;
 bit37_csa u_csa_s0_C (
     .A({{5{_p06[31]}}, _p06}),
     .B({{5{_p07[31]}}, _p07}),
@@ -72,7 +72,7 @@ bit37_csa u_csa_s0_C (
     .Cout(C_out.carry)
 );
 
-csa_out_t D_out;
+bit37_csa_out_t D_out;
 bit37_csa u_csa_s0_D (
     .A({{5{_p09[31]}}, _p09}),
     .B({{5{_p10[31]}}, _p10}),
@@ -81,7 +81,7 @@ bit37_csa u_csa_s0_D (
     .Cout(D_out.carry)
 );
 
-csa_out_t E_out;
+bit37_csa_out_t E_out;
 bit37_csa u_csa_s0_E (
     .A({{5{_p12[31]}}, _p12}),
     .B({{5{_p13[31]}}, _p13}),
@@ -90,7 +90,7 @@ bit37_csa u_csa_s0_E (
     .Cout(E_out.carry)
 );
 
-csa_out_t F_out;
+bit37_csa_out_t F_out;
 bit37_csa u_csa_s0_F (
     .A(A_out.sum),
     .B(A_out.carry[36:0]),
@@ -99,7 +99,7 @@ bit37_csa u_csa_s0_F (
     .Cout(F_out.carry)
 );
 
-csa_out_t G_out;
+bit37_csa_out_t G_out;
 bit37_csa u_csa_s0_G (
     .A(B_out.carry[36:0]),
     .B(C_out.sum),
@@ -108,7 +108,7 @@ bit37_csa u_csa_s0_G (
     .Cout(G_out.carry)
 );
 
-csa_out_t H_out;
+bit37_csa_out_t H_out;
 bit37_csa u_csa_s0_H (
     .A(D_out.sum),
     .B(D_out.carry[36:0]),
@@ -126,8 +126,8 @@ bit295_reg u_reg_s0 (
     .Q(reg_s0_q)
 );
 
-csa_out_t I_out;
-bit37_csa u_csa_s0_I (
+bit37_csa_out_t I_out;
+bit37_csa u_csa_s1_I (
     .A(reg_s0_q.f_out.sum[36:0]),
     .B(reg_s0_q.f_out.carry[36:0]),
     .C(reg_s0_q.g_out.sum[36:0]),
@@ -135,8 +135,8 @@ bit37_csa u_csa_s0_I (
     .Cout(I_out.carry)
 );
 
-csa_out_t J_out;
-bit37_csa u_csa_s0_J (
+bit37_csa_out_t J_out;
+bit37_csa u_csa_s1_J (
     .A(reg_s0_q.g_out.carry[36:0]),
     .B(reg_s0_q.h_out.sum[36:0]),
     .C(reg_s0_q.h_out.carry[36:0]),
@@ -144,8 +144,8 @@ bit37_csa u_csa_s0_J (
     .Cout(J_out.carry)
 );
 
-csa_out_t K_out;
-bit37_csa u_csa_s0_K (
+bit37_csa_out_t K_out;
+bit37_csa u_csa_s1_K (
     .A(I_out.sum),
     .B(I_out.carry[36:0]),
     .C(J_out.sum),
@@ -153,8 +153,8 @@ bit37_csa u_csa_s0_K (
     .Cout(K_out.carry)
 );
 
-csa_out_t L_out;
-bit37_csa u_csa_s0_L (
+bit37_csa_out_t L_out;
+bit37_csa u_csa_s1_L (
     .A(J_out.carry[36:0]),
     .B(reg_s0_q.e_carry[36:0]),
     .C({{5{reg_s0_q._p15[31]}}, reg_s0_q._p15}),
@@ -171,8 +171,8 @@ bit150_reg u_reg_s1 (
     .Q(reg_s1_q)
 );
 
-csa_out_t M_out;
-bit37_csa u_csa_s0_M (
+bit37_csa_out_t M_out;
+bit37_csa u_csa_s2_M (
     .A(reg_s1_q.k_out.sum[36:0]),
     .B(reg_s1_q.k_out.carry[36:0]),
     .C(reg_s1_q.l_out.sum[36:0]),
@@ -180,8 +180,8 @@ bit37_csa u_csa_s0_M (
     .Cout(M_out.carry)
 );
 
-csa_out_t N_out;
-bit37_csa u_csa_s0_N (
+bit37_csa_out_t N_out;
+bit37_csa u_csa_s2_N (
     .A(M_out.sum),
     .B(M_out.carry[36:0]),
     .C(reg_s1_q.l_out.carry[36:0]),
